@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI System | Command Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        :root {
+            --neon-cyan: #00f2ff;
+            --glass-bg: rgba(0, 0, 0, 0.75);
+            --glass-border: rgba(0, 242, 255, 0.2);
+            --font-tactical: 'Orbitron', sans-serif;
+            --font-main: 'Rajdhani', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-main);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+            /* COLLEGE BUILDING BACKGROUND */
+            background: linear-gradient(rgba(2, 4, 10, 0.7), rgba(2, 4, 10, 0.85)), 
+                        url("{{ url_for('static', filename='images/bg.jpg') }}");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Tech Grid Overlay */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 242, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 242, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .dashboard-wrapper {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 1100px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-family: var(--font-tactical);
+            font-size: 2rem;
+            letter-spacing: 4px;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 15px rgba(0, 242, 255, 0.5);
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+
+        /* --- THE BUTTON GRID --- */
+        .btn-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .module-form {
+            width: 100%;
+        }
+
+        .module-btn {
+            width: 100%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            padding: 30px 20px;
+            border-radius: 15px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .module-btn:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 25px rgba(0, 242, 255, 0.3);
+            transform: translateY(-8px);
+            background: rgba(0, 242, 255, 0.05);
+        }
+
+        .module-btn i {
+            font-size: 2rem;
+            color: var(--neon-cyan);
+            transition: 0.3s;
+        }
+
+        .module-btn:hover i {
+            transform: scale(1.2);
+            text-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        .module-btn span {
+            font-family: var(--font-tactical);
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* --- SPECIAL LOGOUT BUTTON --- */
+        .logout-container {
+            margin-top: 50px;
+        }
+
+        .logout-link {
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .logout-btn {
+            background: transparent;
+            border: 1px solid #ff4b2b;
+            color: #ff4b2b;
+            padding: 12px 35px;
+            font-family: var(--font-tactical);
+            font-size: 0.8rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+            letter-spacing: 2px;
+        }
+
+        .logout-btn:hover {
+            background: #ff4b2b;
+            color: white;
+            box-shadow: 0 0 20px rgba(255, 75, 43, 0.4);
+        }
+
+        /* Status Bar at Bottom */
+        .status-footer {
+            margin-top: 30px;
+            font-size: 0.75rem;
+            color: rgba(0, 242, 255, 0.5);
+            letter-spacing: 1px;
+        }
+
+        .pulse-dot {
+            height: 8px; width: 8px;
+            background: #00ff00;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 5px;
+            box-shadow: 0 0 8px #00ff00;
+            animation: pulse-glow 2s infinite;
+        }
+
+        @keyframes pulse-glow {
+            0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        <header>
+            <h1>AI Command Center</h1>
+        </header>
+
+        <div class="btn-grid">
+            <a href="/attendance_menu" class="module-btn">
+                <i class="fas fa-id-card"></i>
+                <span>Attendance System</span>
+            </a>
+
+            <form action="/marks_ui" method="POST" class="module-form">
+                <button type="submit" class="module-btn">
+                    <i class="fas fa-pen-nib"></i>
+                    <span>Add Marks</span>
+                </button>
+            </form>
+
+            <form action="/analysis_ui" method="POST" class="module-form">
+                <button type="submit" class="module-btn">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Performance Analysis</span>
+                </button>
+            </form>
+
+            <form action="/add_student_ui" method="POST" class="module-form">
+                <button type="submit" class="module-btn">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Add Student</span>
+                </button>
+            </form>
+
+            <form action="/speech_to_pdf" method="POST" class="module-form">
+                <button type="submit" class="module-btn">
+                    <i class="fas fa-file-pdf"></i>
+                    <span>Speech to PDF</span>
+                </button>
+            </form>
+
+            <form action="/counselling" method="POST" class="module-form">
+                <button type="submit" class="module-btn">
+                    <i class="fas fa-brain"></i>
+                    <span>AI Counselling</span>
+                </button>
+            </form>
+
+            <form action="/noise" method="POST" class="module-form">
+                <button type="submit" class="module-btn">
+                    <i class="fas fa-wave-square"></i>
+                    <span>Noise Analysis</span>
+                </button>
+            </form>
+
+            <form action="/view_students" method="POST" class="module-form">
+                <button type="submit" class="module-btn">
+                    <i class="fas fa-database"></i>
+                    <span>View Students</span>
+                </button>
+            </form>
+        </div>
+
+        <div class="logout-container">
+            <a href="/logout" class="logout-link">
+                <button class="logout-btn">TERMINATE SESSION</button>
+            </a>
+        </div>
+
+        <div class="status-footer">
+            <span class="pulse-dot"></span> ENCRYPTED LINK ESTABLISHED | READY FOR INPUT
+        </div>
+    </div>
+   
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <script>
+            Swal.fire({
+              title: 'MODULE INITIALIZED',
+              text: '{{ message }}',
+              icon: 'success',
+              background: '#0a0a0a',
+              color: '#00f2ff',
+              confirmButtonColor: '#00f2ff'
+            });
+          </script>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+</body>
+</html>

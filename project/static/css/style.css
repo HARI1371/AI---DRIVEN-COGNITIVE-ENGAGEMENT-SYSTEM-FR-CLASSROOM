@@ -1,0 +1,157 @@
+/* --- CORE SYSTEM VARIABLES --- */
+:root {
+    --neon-cyan: #00f7ff;
+    --neon-purple: #bc13fe;
+    --dark-deep: #02040a;
+    --glass: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(0, 247, 255, 0.2);
+    --font-main: 'Rajdhani', 'Segoe UI', sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-main);
+    background: var(--dark-deep);
+    /* Animated Gradient Background */
+    background: radial-gradient(circle at 50% 50%, #101827 0%, #02040a 100%);
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* --- THE LOGIN BOX (SECURE ENTRY) --- */
+.login-box {
+    width: 380px;
+    margin: auto;
+    padding: 50px 40px;
+    background: rgba(17, 24, 39, 0.7);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(0, 247, 255, 0.1);
+    animation: entrance 1s ease-out;
+}
+
+@keyframes entrance {
+    from { opacity: 0; transform: translateY(30px) scale(0.9); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.login-box h2 {
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--neon-cyan);
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+}
+
+/* --- TACTICAL INPUTS --- */
+input {
+    width: 100%;
+    margin-bottom: 20px;
+    padding: 14px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    color: var(--neon-cyan);
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s;
+    box-sizing: border-box;
+}
+
+input:focus {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 15px rgba(0, 247, 255, 0.3);
+    background: rgba(0, 0, 0, 0.6);
+}
+
+/* --- PRO BUTTONS --- */
+button {
+    width: 100%;
+    padding: 15px;
+    background: transparent;
+    border: 1px solid var(--neon-cyan);
+    color: var(--neon-cyan);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+button:hover {
+    background: var(--neon-cyan);
+    color: #000;
+    box-shadow: 0 0 25px var(--neon-cyan);
+    transform: translateY(-3px);
+}
+
+/* --- DASHBOARD GRID SYSTEM --- */
+.dashboard {
+    width: 90%;
+    max-width: 1100px;
+    margin: 80px auto;
+    text-align: center;
+}
+
+.btn-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+/* Grid Buttons / Cards */
+.btn-grid button {
+    height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.1rem;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+}
+
+.btn-grid button::after {
+    content: "INITIALIZE MODULE";
+    font-size: 0.6rem;
+    margin-top: 10px;
+    opacity: 0.6;
+}
+
+/* --- STATUS INDICATORS --- */
+#status {
+    margin-top: 20px;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    color: var(--neon-cyan);
+    font-weight: 500;
+}
+
+/* --- LOGOUT LINK --- */
+.logout-btn {
+    margin-top: 40px;
+    display: inline-block;
+    padding: 10px 30px;
+    border: 1px solid #ff4b2b;
+    color: #ff4b2b;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background: #ff4b2b;
+    color: white;
+    box-shadow: 0 0 15px rgba(255, 75, 43, 0.4);
+}

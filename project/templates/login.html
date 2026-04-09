@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI System | Secure Access</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <style>
+        :root {
+            --primary-neon: #00f7ff;
+            --dark-deep: #02040a;
+            --glass-bg: rgba(0, 0, 0, 0.7); /* Darker glass for better contrast */
+            --glass-border: rgba(0, 247, 255, 0.3);
+            --font-main: 'Poppins', sans-serif;
+            --font-tactical: 'Orbitron', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-main);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            /* COLLEGE BUILDING BACKGROUND */
+            background: linear-gradient(rgba(2, 4, 10, 0.6), rgba(2, 4, 10, 0.8)), 
+                        url("{{ url_for('static', filename='images/bg.jpg') }}");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Animated grid overlay for that tech feel */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(rgba(0, 247, 255, 0.05) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(0, 247, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* --- THE LOG-IN BOX --- */
+        .login-box {
+            position: relative;
+            z-index: 10;
+            width: 400px;
+            padding: 40px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* College Logo */
+        .college-logo {
+            width: 110px;
+            height: auto;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 10px rgba(0, 247, 255, 0.3));
+        }
+
+        h2 {
+            font-family: var(--font-tactical);
+            font-size: 1.4rem;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+            color: var(--primary-neon);
+            text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-neon);
+            opacity: 0.7;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 14px 14px 45px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: white;
+            font-size: 0.95rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: var(--primary-neon);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 15px rgba(0, 247, 255, 0.2);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: transparent;
+            border: 1px solid var(--primary-neon);
+            color: var(--primary-neon);
+            font-family: var(--font-tactical);
+            font-weight: bold;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.4s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 5px;
+            clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%);
+        }
+
+        button:hover {
+            background: var(--primary-neon);
+            color: black;
+            box-shadow: 0 0 20px var(--primary-neon);
+            transform: scale(1.02);
+        }
+
+        .system-status {
+            font-size: 0.75rem;
+            margin-top: 25px;
+            color: rgba(0, 247, 255, 0.6);
+            letter-spacing: 1px;
+        }
+
+        .pulse-dot {
+            height: 8px; width: 8px;
+            background: #00ff00;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+            box-shadow: 0 0 8px #00ff00;
+            animation: pulse-animation 2s infinite;
+        }
+
+        @keyframes pulse-animation {
+            0% { opacity: 1; }
+            50% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+
+        .shake { animation: shake-box 0.5s ease-in-out; }
+        @keyframes shake-box {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-10px); }
+            40%, 80% { transform: translateX(10px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-box" id="loginBox">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="College Logo" class="college-logo">
+        
+        <h2>SYSTEM ACCESS</h2>
+
+        <form method="POST">
+            <div class="input-group">
+                <i class="fas fa-user-shield"></i>
+                <input type="text" name="username" placeholder="IDENTIFIER" required autocomplete="off">
+            </div>
+            <div class="input-group">
+                <i class="fas fa-key"></i>
+                <input type="password" name="password" placeholder="PASSKEY" required>
+            </div>
+            <button type="submit">ENTER..</button>
+        </form>
+
+        <div class="system-status">
+            <span class="pulse-dot"></span> SECURE ACCESS MODULE READY
+        </div>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <script>
+            document.getElementById('loginBox').classList.add('shake');
+            Swal.fire({
+              title: 'ACCESS DENIED',
+              text: '{{ message }}',
+              icon: 'error',
+              background: '#0a0a0a',
+              color: '#fff',
+              confirmButtonColor: '#00f7ff'
+            });
+          </script>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+</body>
+</html>
